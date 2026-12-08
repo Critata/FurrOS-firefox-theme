@@ -176,6 +176,18 @@ toolbarbutton {
   border-radius: 4px !important;
 }
 
+/* Keep the favicon and title together in the middle of a wide tab instead of
+   leaving them pinned to the left edge. The label container may still shrink,
+   so long titles keep truncating correctly in narrow tabs. */
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) > .tab-stack > .tab-content {
+  justify-content: center !important;
+}
+
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) .tab-label-container {
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+}
+
 .tab-close-button {
   border-radius: 7px !important;
   color: var(--furr-dim) !important;
