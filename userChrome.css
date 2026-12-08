@@ -176,16 +176,34 @@ toolbarbutton {
   border-radius: 4px !important;
 }
 
-/* Keep the favicon and title together in the middle of a wide tab instead of
-   leaving them pinned to the left edge. The label container may still shrink,
-   so long titles keep truncating correctly in narrow tabs. */
+/* Firefox gives .tab-label-container a hard-coded flex="1" XUL attribute that
+   userChrome.css cannot override. Remove its box with `display: contents` so
+   the label itself becomes a flex item and the favicon and title can be
+   centered together in a wide tab instead of staying pinned to the left edge.
+   The label may still shrink, so long titles keep truncating in narrow tabs. */
 #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) > .tab-stack > .tab-content {
   justify-content: center !important;
 }
 
-#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) .tab-label-container {
-  flex: 0 1 auto !important;
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) > .tab-stack > .tab-content > .tab-label-container {
+  display: contents !important;
+}
+
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) > .tab-stack > .tab-content > .tab-label-container > .tab-label {
   min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+/* The label container used to clip and fade overflowing titles. Now that it
+   has no box of its own, move that fade to the label element. */
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) > .tab-stack > .tab-content > .tab-label-container[textoverflow][labeldirection="ltr"] > .tab-label,
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) > .tab-stack > .tab-content > .tab-label-container[textoverflow]:not([labeldirection]):-moz-locale-dir(ltr) > .tab-label {
+  mask-image: linear-gradient(to left, transparent, black var(--tab-label-mask-size)) !important;
+}
+
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) > .tab-stack > .tab-content > .tab-label-container[textoverflow][labeldirection="rtl"] > .tab-label,
+#tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) > .tab-stack > .tab-content > .tab-label-container[textoverflow]:not([labeldirection]):-moz-locale-dir(rtl) > .tab-label {
+  mask-image: linear-gradient(to right, transparent, black var(--tab-label-mask-size)) !important;
 }
 
 .tab-close-button {

@@ -50,8 +50,12 @@ pass "Windows titlebar controls keep Segoe Fluent Icons"
 
 grep -Fq 'justify-content: center !important;' "$ROOT/userChrome.css" \
   || fail "tab content is not centered in wide tabs"
-grep -Fq 'flex: 0 1 auto !important;' "$ROOT/userChrome.css" \
+grep -Fq 'display: contents !important;' "$ROOT/userChrome.css" \
+  || fail "the hard-coded tab label flex attribute is not neutralized"
+grep -Fq 'min-width: 0 !important;' "$ROOT/userChrome.css" \
   || fail "tab labels cannot shrink for truncation"
+grep -Fq 'mask-image: linear-gradient(to left' "$ROOT/userChrome.css" \
+  || fail "overflowing tab labels lost their fade"
 pass "tab icon and title stay centered in wide tabs"
 
 # Stub pgrep so the installer believes Firefox is closed.
