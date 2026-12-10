@@ -48,6 +48,11 @@ grep -Fq '@media (-moz-platform: windows)' "$ROOT/userChrome.css" \
   || fail "Windows titlebar controls lost their icon font"
 pass "Windows titlebar controls keep Segoe Fluent Icons"
 
+grep -Fq '#tabbrowser-tabs[orient="horizontal"] .tab-close-button' "$ROOT/userChrome.css" \
+  && grep -Fq 'min-width: 24px' "$ROOT/userChrome.css" \
+  || fail "the tab close button is not enlarged"
+pass "tab close button has a larger hit target"
+
 grep -Fq 'justify-content: center !important;' "$ROOT/userChrome.css" \
   || fail "tab content is not centered in wide tabs"
 grep -Fq 'display: contents !important;' "$ROOT/userChrome.css" \
