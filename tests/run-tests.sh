@@ -58,6 +58,23 @@ grep -Fq 'mask-image: linear-gradient(to left' "$ROOT/userChrome.css" \
   || fail "overflowing tab labels lost their fade"
 pass "tab icon and title stay centered in wide tabs"
 
+# The wordmark must start where the search bar starts. Its box is centered
+# against the real bar width (classic breakpoints + Nova container queries)
+# and the artwork is enlarged/cropped so the transparent 33px lead-in does
+# not push the visible logo to the right.
+grep -Fq 'grid-column: 1 / -1 !important;' "$ROOT/userContent.css" \
+  || fail "the wordmark is not laid out across the search wrapper"
+grep -Fq 'margin-inline-start: calc((100% - var(--furr-search-width)) / 2) !important;' \
+  "$ROOT/userContent.css" \
+  || fail "the wordmark is not offset to the search bar start"
+grep -Fq 'background-size: 103.7714% auto, cover !important;' "$ROOT/userContent.css" \
+  || fail "the wordmark artwork is not aligned to the box edge"
+grep -Fq '@container outer-grid' "$ROOT/userContent.css" \
+  || fail "the Nova search bar width is not tracked"
+grep -Fq 'calc(10 * 75px + 9 * 0.75rem)' "$ROOT/userContent.css" \
+  || fail "the wide Nova search bar width is missing"
+pass "wordmark starts at the search bar edge"
+
 # Stub pgrep so the installer believes Firefox is closed.
 BIN="$TMP/bin"
 mkdir -p "$BIN"
